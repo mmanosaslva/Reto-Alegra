@@ -37,5 +37,29 @@
 
         </form>
       </div>
+      <script>
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1o-eyt0LjHmSOOOYDcufNr0SdV-ZZ5jyoNxPPaCVfKYxBGMXixAG7CnfwKQeI5ATy/exec";
+      
+        document.getElementById("feedbackForm").addEventListener("submit", async function(e) {
+          e.preventDefault();
+      
+          const nombre = document.getElementById("nombre").value;
+          const producto = document.getElementById("producto").value;
+          const comentario = document.getElementById("comentario").value;
+      
+          const payload = { nombre, producto, comentario };
+      
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+      
+          alert("¡Feedback enviado correctamente! 💙");
+          document.getElementById("feedbackForm").reset();
+        });
+      </script>
   </body>
+  
 </html>
